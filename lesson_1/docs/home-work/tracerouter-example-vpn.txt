@@ -1,0 +1,15 @@
+traceroute to example.com (23.215.0.138), 30 hops max, 60 byte packets
+ 1  Andrii_PC.mshome.net (172.23.144.1)  0.402 ms  0.343 ms  0.337 ms
+ 2  10.5.0.1 (10.5.0.1)  27.249 ms  25.101 ms  26.145 ms
+ 3  193.42.98.254 (193.42.98.254)  25.414 ms  24.878 ms  26.034 ms
+ 4  vl1125.prg-sit-cdn77-bbcore-1.cdn77.com (169.150.194.193)  42.818 ms  42.944 ms  42.939 ms
+ 5  vl1101.par-itx5-bbcore-1.cdn77.com (185.229.188.5)  61.778 ms  56.548 ms  56.302 ms
+ 6  * * *
+ 7  vl272.ash-eq10-core-2.cdn77.com (79.127.192.252)  135.964 ms  139.400 ms  136.966 ms
+ 8  ae36.r22.iad04.ien.netarch.akamai.com (23.209.170.136)  144.813 ms  140.884 ms  144.323 ms
+ 9  ae2.r02.border01.iad04.fab.netarch.akamai.com (23.209.170.49)  146.407 ms  157.493 ms  157.347 ms
+10  lo1.r02.stem01.iad04.fab.netarch.akamai.com (23.44.169.21)  149.892 ms lo1.r01.stem01.iad04.fab.netarch.akamai.com (23.44.169.20)  145.532 ms lo1.r02.stem01.iad04.fab.netarch.akamai.com (23.44.169.21)  146.763 ms
+11  lo1.r03.spine03.iad04.fab.netarch.akamai.com (23.44.169.14)  146.258 ms lo1.r01.spine02.iad04.fab.netarch.akamai.com (23.44.169.8)  145.513 ms lo1.r04.spine02.iad04.fab.netarch.akamai.com (23.44.169.11)  147.211 ms
+12  lo1.r04.leaf01.iad04.fab.netarch.akamai.com (23.44.169.30)  148.208 ms  145.535 ms lo1.r02.leaf01.iad04.fab.netarch.akamai.com (23.44.169.28)  145.529 ms
+13  vlan100.r19.tor01.iad04.fab.netarch.akamai.com (23.213.246.129)  149.848 ms  145.470 ms  147.067 ms
+14  a23-215-0-138.deploy.static.akamaitechnologies.com (23.215.0.138)  147.226 ms  148.173 ms  145.228 ms
