@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[project]
+name = "Python-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.116.0",
+    "python-jose>=3.5.0",
+    "sqlmodel>=0.0.24",
+    "uvicorn>=0.35.0",
+]
+[project.scripts]
+lesson2 = "lesson2.server:main"
+[tool.hatch.build.targets.wheel]
+packages = [
+    "lesson2",
+]
