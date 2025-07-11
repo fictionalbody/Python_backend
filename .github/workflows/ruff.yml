@@ -20,5 +20,11 @@ jobs:
       - name: Install Ruff
         run: pip install ruff
 
-      - name: Run Ruff
-        run: ruff .
+      - name: Autoformat with Ruff
+        run: ruff format .
+
+      - name: Ruff autofix
+        run: ruff check . --fix
+
+      - name: Ruff check (fail if not clean)
+        run: ruff check .
