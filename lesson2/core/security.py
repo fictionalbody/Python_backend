@@ -1,13 +1,15 @@
+import secrets
 from typing import Annotated
-from sqlmodel import Session, select
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
-import secrets
+from sqlmodel import Session, select
 
 from lesson2.database import get_session
-from lesson2.models.user import User
+from lesson2.models.user import User, UserRole
 
 security = HTTPBasic()
+
 
 def get_current_user(
     credentials: Annotated[HTTPBasicCredentials, Depends(security)],
@@ -21,10 +23,8 @@ def get_current_user(
             detail="Incorrect username or password",
             headers={"WWW-Authenticate": "Basic"},
         )
-    
-    is_correct_password = secrets.compare_digest(
-        credentials.password, user.password
-    )
+
+    is_correct_password = secrets.compare_digest(credentials.password, user.password)
     if not is_correct_password:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -33,10 +33,10 @@ def get_current_user(
         )
     return user
 
+
 def require_admin(user: User = Depends(get_current_user)):
-    if user.role != "admin":
+    if user.role != UserRole.ADMIN:
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Admin access required"
+            status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required"
         )
     return user

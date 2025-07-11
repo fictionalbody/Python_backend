@@ -1,8 +1,11 @@
-from pydantic import BaseModel, ConfigDict
 import uuid
+
+from pydantic import BaseModel, ConfigDict
+
 
 class BookLogCreate(BaseModel):
     book_id: uuid.UUID
+
 
 class BookLogRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)

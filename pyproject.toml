@@ -1,6 +1,7 @@
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
 [project]
 name = "Python-backend"
 version = "0.1.0"
@@ -13,9 +14,32 @@ dependencies = [
     "sqlmodel>=0.0.24",
     "uvicorn>=0.35.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.3",
+]
+
 [project.scripts]
 lesson2 = "lesson2.server:main"
+
 [tool.hatch.build.targets.wheel]
 packages = [
     "lesson2",
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+fix = true
+exclude = ["build", "dist", ".venv", "__pycache__", ".git"]
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "I", "Q", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
