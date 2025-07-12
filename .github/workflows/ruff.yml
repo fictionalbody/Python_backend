@@ -1,0 +1,30 @@
+name: Ruff Lint
+
+on:
+  push:
+    branches: ["**"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Autoformat with Ruff
+        run: ruff format .
+
+      - name: Ruff autofix
+        run: ruff check . --fix
+
+      - name: Ruff check (fail if not clean)
+        run: ruff check .
