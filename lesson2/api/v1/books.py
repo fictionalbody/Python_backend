@@ -47,7 +47,7 @@ def get_books(
         query = query.where(Book.title == title)
     result = session.exec(query.offset(skip).limit(limit))
 
-    return [BookPreview(id=row[0], title=row[1]) for row in result]
+    return [BookPreview(id=id, title=title) for id, title in result]
 
 
 @router.get("/{book_id}", response_model=BookRead)
