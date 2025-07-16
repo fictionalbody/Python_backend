@@ -10,23 +10,18 @@
 ```SQL
 CREATE DATABASE "social-network"
 
+CREATE TYPE gender_enum AS ENUM ('male', 'female', 'other');
+
 CREATE TABLE users (
 	id SERIAL PRIMARY KEY,
 	email VARCHAR(100) UNIQUE NOT NULL,
 	password VARCHAR(255) NOT NULL,
-	create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-)
-
-CREATE TYPE gender_enum AS ENUM ('male', 'female', 'other');
-
-CREATE TABLE profiles (
-	id SERIAL PRIMARY KEY,
-	user_id INTEGER REFERENCES users(id),
 	birth_date DATE,
 	full_name VARCHAR(255),
 	gender gender_enum,
 	create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )
+
 
 CREATE TABLE groups (
 	id SERIAL PRIMARY KEY,
