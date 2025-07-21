@@ -1,5 +1,6 @@
-from core.models import TimestampedModel
 from django.db import models
+
+from core.models import TimestampedModel
 from groups.models import Group
 from users.models import User
 

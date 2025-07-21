@@ -1,7 +1,8 @@
-from core.models import TimestampedModel
 from django.db import models
-from users.models import User
 from django.utils import timezone
+
+from core.models import TimestampedModel
+from users.models import User
 
 
 class Group(TimestampedModel):

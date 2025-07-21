@@ -1,6 +1,8 @@
 from django.contrib.auth.models import User
-from core.models import TimestampedModel
 from django.db import models
+
+from core.models import TimestampedModel
+
 
 class Profile(TimestampedModel):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
