@@ -1,0 +1,24 @@
+<h1>Усі групи</h1>
+<ul>
+  {% for group in page_obj.object_list %}
+    <li>
+      {{ group.name }}
+      {% if user not in group.members.all %}
+        <a href="{% url 'groups:join_group' group.id %}">Приєднатись</a>
+      {% else %}
+        <a href="{% url 'groups:leave_group' group.id %}">Вийти</a>
+        <a href="{% url 'groups:delete_group' group.id %}">Видалити</a>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+<div>
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+  {% endif %}
+  Сторінка {{ page_obj.number }} із {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Вперед</a>
+  {% endif %}
+</div>
+<a href="{% url 'groups:create_group' %}">Створити нову групу</a>

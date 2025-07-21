@@ -1,0 +1,19 @@
+<h1>My posts from all groups</h1>
+<ul>
+  {% for post in page_obj.object_list %}
+    <li>
+      <b>{{ post.group.name }}</b>: {{ post.content }}
+      <br>
+      <small>Author: {{ post.user.username }}, Date: {{ post.created_at }}</small>
+    </li>
+  {% endfor %}
+</ul>
+<div>
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</div>

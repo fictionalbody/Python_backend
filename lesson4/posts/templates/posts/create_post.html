@@ -1,0 +1,8 @@
+<h1>New post in group: {{ group.name }}</h1>
+{% if error %}<p style="color: red">{{ error }}</p>{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <textarea name="content" rows="3" cols="40" placeholder="Post content"></textarea>
+    <button type="submit">Add post</button>
+</form>
+<a href="{% url 'posts:user_posts' %}">My posts</a>

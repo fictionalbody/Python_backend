@@ -1,0 +1,8 @@
+<h1>Створити групу</h1>
+{% if error %}<p style="color: red">{{ error }}</p>{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Назва групи" required>
+    <button type="submit">Створити</button>
+</form>
+<a href="{% url 'groups:list_groups' %}">Усі групи</a>
