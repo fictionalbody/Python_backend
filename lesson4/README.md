@@ -11,3 +11,9 @@
 ### Aliases
 - `alias uvm="uv run python manage.py"` - Create alias
 - `uvm runserver` - Run alias
+
+### Django CLI
+- Create migration files for all apps: `python manage.py makemigrations`
+- Or for a specific app: `python manage.py makemigrations users`
+- Apply all migrations: `python manage.py migrate`
+- Create super user: `python manage.py createsuperuser`
