@@ -1,0 +1,7 @@
+<h2>Додати коментар до "{{ post.title }}"</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Надіслати</button>
+</form>
+<a href="{% url 'post-detail' post.pk %}">Назад до поста</a>

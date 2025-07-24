@@ -1,0 +1,29 @@
+{% load get_item %}
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+<p>Автор: {{ post.user.username }}</p>
+<p>Створено: {{ post.created_at }}</p>
+<hr>
+<h2>Коментарі</h2>
+<ul>
+  {% for comment in comments %}
+    <li>
+      <b>{{ comment.user.username }}</b>: {{ comment.content }}
+      <br>
+      <small>{{ comment.created_at }}</small>
+      <br>
+      👍 {{ comment.likes.count }}
+      {% if not comment_likes|get_item:comment.id %}
+        <form method="post" action="{% url 'comment-like' comment.id %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Лайк</button>
+        </form>
+      {% else %}
+        <span>Вже лайкнули</span>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>Коментарів ще немає.</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'comment-create' post.pk %}">Додати коментар</a>
