@@ -1,5 +1,5 @@
 ## Create Django App
-- `uv init proj_name`: Init uv project 
+- `uv init proj_name | uv init (--package) --no-workspace .`: Init uv project 
 - `cd proj_name`: Move to proj folder
 - `uv add django`: Install Django
 - `uv add --group dev django-debug-toolbar`: Install Django debugger for dev
