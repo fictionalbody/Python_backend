@@ -41,7 +41,6 @@ INSTALLED_APPS = [
     "users", 
     "groups",
     "posts", 
-    "debug_toolbar"
 ]
 
 
