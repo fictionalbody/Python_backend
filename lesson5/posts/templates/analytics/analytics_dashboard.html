@@ -1,0 +1,38 @@
+<h1>Аналітика</h1>
+
+<h2>Топ-5 постів за коментарями</h2>
+<ul>
+{% for post in top_posts %}
+  <li>
+    <b>{{ post.title }}</b> ({{ post.num_comments }} коментарів) — Автор: {{ post.user.username }}<br>
+    Теги: {% for tag in post.tags.all %}#{{ tag.name }} {% endfor %}
+  </li>
+{% empty %}
+  <li>Постів нема.</li>
+{% endfor %}
+</ul>
+
+<h2>Пости з тегами "django" і "performance"</h2>
+<ul>
+{% for post in tag_feed %}
+  <li>
+    <b>{{ post.title }}</b> — Автор: {{ post.user.username }}
+  </li>
+{% empty %}
+  <li>Немає постів з цими тегами.</li>
+{% endfor %}
+</ul>
+
+<h2>Топ коментар</h2>
+<ul>
+{% for post in posts_with_top_comment %}
+  <li>
+    <b>{{ post.title }}</b>
+    {% if post.top_comment_content %}
+      коментар: {{ post.top_comment_content }}, лайків: {{ post.top_comment_likes }}
+    {% else %}
+      — Коментарів ще нема.
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>

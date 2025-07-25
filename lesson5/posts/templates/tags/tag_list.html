@@ -1,0 +1,9 @@
+<h1>Теги</h1>
+<ul>
+    {% for tag in tags %}
+        <li>#{{ tag.name }}</li>
+    {% empty %}
+        <li>Жодного тегу поки нема</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'tag-create' %}">Додати тег</a>

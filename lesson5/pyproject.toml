@@ -14,7 +14,7 @@ dependencies = [
 line-length = 100
 target-version = "py312"
 fix = true
-exclude = ["migrations", "build", "dist", ".venv", "__pycache__", ".git"]
+exclude = ["migrations", "build", "dist", ".venv", "__pycache__", ".git", "docs/*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "UP", "I", "Q", "B"]
@@ -22,4 +22,5 @@ select = ["E", "F", "UP", "I", "Q", "B"]
 [tool.ruff.format]
 quote-style = "double"
 skip-magic-trailing-comma = false
+
 

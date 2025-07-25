@@ -1,0 +1,15 @@
+<h1>Posts</h1>
+
+<a href="{% url 'post-create' %}">+ Додати пост</a>
+
+<ul>
+  {% for post in posts %}
+    <li>
+      <a href="{% url 'post-detail' post.pk %}">{{ post.title }}</a>
+      <span>by {{ post.user.username }}</span>
+      <span>
+        {% for tag in post.tags.all %}#{{ tag.name }} {% endfor %}
+      </span>
+    </li>
+  {% endfor %}
+</ul>

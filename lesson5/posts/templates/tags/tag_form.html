@@ -1,0 +1,7 @@
+<h1>Новий тег</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Створити</button>
+</form>
+<a href="{% url 'tag-list' %}">Назад до списку</a>
