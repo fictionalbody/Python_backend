@@ -1,4 +1,4 @@
-from django.db.models import Count, OuterRef, Subquery
+from django.db.models import Count, OuterRef, Q, Subquery
 
 from .models import Comment, Post
 
@@ -13,9 +13,7 @@ def get_top_posts_by_engagement(limit=5):
 
 
 def get_tag_filtered_feed():
-    return Post.objects.filter(
-        Q(tags__name="django") & Q(tags__name="performance")
-    ).distinct()
+    return Post.objects.filter(Q(tags__name="django") & Q(tags__name="performance")).distinct()
 
 
 def get_posts_with_top_comment():
