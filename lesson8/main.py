@@ -26,7 +26,9 @@ def philosopher_action(idx, philosopher, forks, N):
     while True:
         think(philosopher)
 
-        first_fork, second_fork = sorted([left_fork_id, right_fork_id])
+        first_id, second_id = sorted([left_fork_id, right_fork_id])
+        first_fork = forks[first_id]
+        second_fork = forks[second_id]
 
         got_first = first_fork.acquire(timeout=1)
 
