@@ -32,7 +32,7 @@ packages = [
 line-length = 88
 target-version = "py312"
 fix = true
-exclude = ["build", "dist", ".venv", "__pycache__", ".git"]
+exclude = ["build", "dist", ".venv", "__pycache__", ".git", "/docs/**"]
 
 [tool.ruff.lint]
 select = ["E", "F", "UP", "I", "Q", "B"]
