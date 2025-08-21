@@ -1,7 +1,6 @@
 ## ---SCHEMAS---
 
 ```sql 
-    BEGIN;
     CREATE TABLE tutors (
         id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         name    TEXT NOT NULL,
@@ -39,10 +38,6 @@
             FOREIGN KEY (course_id)  REFERENCES courses(id) ON DELETE CASCADE,
         CONSTRAINT student_course_uk UNIQUE (student_id, course_id)
     );
-
-    COMMIT;
-
-    VACUUM (ANALYZE); 
 
 ```
 
