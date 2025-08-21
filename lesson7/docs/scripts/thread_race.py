@@ -1,7 +1,5 @@
 # scripts/thread_race.py
-import random
 import threading
-import time
 
 counter = 0
 
