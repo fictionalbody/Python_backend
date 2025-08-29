@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+
 """
 Django settings for rate_limiter project.
 
@@ -10,10 +13,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
-from pathlib import Path
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
 CACHES = {
     "default": {
@@ -26,20 +27,15 @@ RATE_LIMIT_REQUESTS = 5
 RATE_LIMIT_WINDOW_SECONDS = 30
 RATE_LIMIT_PER_ENDPOINT = False
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-86y!^1*s_r0%kj$(u3pz*pnd51kqz+vuywa7xpv$&ts@^d6f0o"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*", "web", "localhost", "127.0.0.1"]
 
 
 # Application definition
-
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
