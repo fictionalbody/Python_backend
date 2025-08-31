@@ -6,8 +6,6 @@ services:
       - "8000"
     # ports:
     #   - "8000:8000"
-    environment:
-      - DJANGO_SETTINGS_MODULE=rate_limiter.settings
     volumes:
       - static_volume:/app/staticfiles
     healthcheck:
@@ -17,7 +15,7 @@ services:
       retries: 5
 
   nginx:
-    image: nginx:stable
+    image: nginx:1.24.0
     container_name: nginx
     ports:
       - "8080:80"

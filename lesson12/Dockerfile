@@ -11,6 +11,8 @@ RUN uv sync
 
 COPY . .
 
+ENV DJANGO_SETTINGS_MODULE=rate_limiter.settings
+
 RUN uv run manage.py collectstatic --noinput
 
 RUN useradd -m appuser && chown -R appuser:appuser /app
