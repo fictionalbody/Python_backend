@@ -1,0 +1,8 @@
+<!doctype html><html><body>
+  <h1>Home</h1>
+  {% if request.user.is_authenticated %}
+    <p>Hello, {{ request.user.email }} | <a href="/logout">Logout</a></p>
+  {% else %}
+    <p><a href="/login">Login</a> | <a href="/signup">Sign up</a></p>
+  {% endif %}
+</body></html>
